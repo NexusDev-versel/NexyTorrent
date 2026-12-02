@@ -1,0 +1,41 @@
+﻿<Window x:Class="NexyTorrent.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="NexyTorrent" Height="760" Width="1180" MinHeight="620" MinWidth="950"
+        WindowStartupLocation="CenterScreen" Background="#F5F7FB" Foreground="#172033" FontFamily="Segoe UI">
+    <Window.Resources>
+        <SolidColorBrush x:Key="Muted" Color="#7C879B"/>
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="14,9"/><Setter Property="Background" Value="#EEF2F8"/><Setter Property="Foreground" Value="#26334A"/>
+            <Setter Property="BorderThickness" Value="0"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border></ControlTemplate></Setter.Value></Setter>
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="230"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <Border Background="#101A2D" Grid.Column="0">
+            <Grid Margin="18"><Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                <StackPanel Grid.Row="0">
+                    <StackPanel Orientation="Horizontal" Margin="4,8,0,38"><Border Width="36" Height="36" CornerRadius="11" Background="#5B7CFA"><TextBlock Text="N" Foreground="White" FontSize="20" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><StackPanel Margin="11,0"><TextBlock Text="NexyTorrent" Foreground="White" FontWeight="Bold" FontSize="17"/><TextBlock Text="Быстро. Просто. Бесплатно." Foreground="#94A1B8" FontSize="10"/></StackPanel></StackPanel>
+                    <TextBlock Text="БИБЛИОТЕКА" Foreground="#71809A" FontSize="10" FontWeight="Bold" Margin="8,0,0,12"/>
+                    <Button x:Name="AllTab" Content="◫   Все загрузки" HorizontalContentAlignment="Left" Background="#263654" Foreground="White" Margin="0,0,0,5" Click="AllTab_Click"/>
+                    <Button x:Name="ActiveTab" Content="↓   Загружаются" HorizontalContentAlignment="Left" Background="Transparent" Foreground="#B8C3D5" Margin="0,0,0,5" Click="ActiveTab_Click"/>
+                    <Button x:Name="DoneTab" Content="✓   Завершённые" HorizontalContentAlignment="Left" Background="Transparent" Foreground="#B8C3D5" Margin="0,0,0,5" Click="DoneTab_Click"/>
+                </StackPanel>
+                <StackPanel Grid.Row="1" Margin="4,0,4,8"><TextBlock Text="СОЕДИНЕНИЕ" Foreground="#71809A" FontSize="10" FontWeight="Bold" Margin="4,0,0,12"/><TextBlock Text="●  Клиент готов" Foreground="#85D6B0" FontSize="12"/><TextBlock Text="Скорость не ограничена" Foreground="#94A1B8" FontSize="11" Margin="15,5,0,0"/></StackPanel>
+            </Grid>
+        </Border>
+        <Grid x:Name="MainContent" Grid.Column="1" Margin="32,26,32,24">
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+            <Grid Grid.Row="0"><StackPanel><TextBlock x:Name="PageTitle" Text="Все загрузки" FontSize="27" FontWeight="Bold"/><TextBlock Text="Управляйте файлами и скоростью загрузки" Foreground="{StaticResource Muted}" Margin="0,4,0,0"/></StackPanel><StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center"><Button x:Name="ThemeButton" Content="☾" Width="42" Height="38" Padding="4" Margin="0,0,10,0" ToolTip="Переключить тему" Click="Theme_Click"/><Button Content="＋  Добавить торрент" Background="#5576F8" Foreground="White" HorizontalAlignment="Right" VerticalAlignment="Center" Click="AddTorrent_Click"/></StackPanel></Grid>
+            <Border Grid.Row="1" Background="White" CornerRadius="12" Padding="17" Margin="0,25,0,16" BorderBrush="#E8ECF3" BorderThickness="1"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><StackPanel><TextBlock Text="Папка загрузок" FontWeight="SemiBold"/><TextBlock x:Name="FolderPath" Foreground="{StaticResource Muted}" FontSize="12" Margin="0,4,0,0"/></StackPanel><Button Grid.Column="1" Content="Выбрать папку" Click="ChooseFolder_Click"/></Grid></Border>
+            <Grid Grid.Row="2" Margin="0,0,0,15"><TextBox x:Name="SearchBox" Height="39" VerticalContentAlignment="Center" Padding="12,4" BorderBrush="#E3E8F0" Background="White" TextChanged="SearchBox_TextChanged"/><TextBlock Text="⌕  Поиск загрузок" Foreground="#9AA4B4" Margin="12,0" VerticalAlignment="Center" IsHitTestVisible="False"/></Grid>
+            <Border Grid.Row="3" Background="White" CornerRadius="12" BorderBrush="#E8ECF3" BorderThickness="1"><Grid><Grid.RowDefinitions><RowDefinition Height="45"/><RowDefinition Height="*"/></Grid.RowDefinitions><Border Background="#FAFBFD" CornerRadius="12,12,0,0"><Grid Margin="18,0"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="110"/><ColumnDefinition Width="120"/><ColumnDefinition Width="100"/><ColumnDefinition Width="120"/></Grid.ColumnDefinitions><TextBlock Text="ИМЯ" Foreground="#8490A3" FontSize="10" FontWeight="Bold" VerticalAlignment="Center"/><TextBlock Grid.Column="1" Text="СТАТУС" Foreground="#8490A3" FontSize="10" FontWeight="Bold" VerticalAlignment="Center"/><TextBlock Grid.Column="2" Text="РАЗМЕР" Foreground="#8490A3" FontSize="10" FontWeight="Bold" VerticalAlignment="Center"/><TextBlock Grid.Column="3" Text="СКОРОСТЬ" Foreground="#8490A3" FontSize="10" FontWeight="Bold" VerticalAlignment="Center"/><TextBlock Grid.Column="4" Text="ЗАГРУЖЕНО" Foreground="#8490A3" FontSize="10" FontWeight="Bold" VerticalAlignment="Center"/></Grid></Border>
+                <Grid Grid.Row="1"><StackPanel x:Name="EmptyState" HorizontalAlignment="Center" VerticalAlignment="Center"><TextBlock Text="⇩" FontSize="42" Foreground="#AEBBDD" HorizontalAlignment="Center"/><TextBlock x:Name="EmptyTitle" Text="Пока нет загрузок" FontSize="17" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,8,0,4"/><TextBlock x:Name="EmptyDescription" Text="Добавьте .torrent файл или magnet-ссылку, чтобы начать" Foreground="{StaticResource Muted}"/></StackPanel><ListBox x:Name="TorrentList" BorderThickness="0" Background="Transparent" Visibility="Collapsed"/></Grid>
+            </Grid></Border>
+            <Grid Grid.Row="4" Margin="2,14,2,0"><TextBlock Text="Загрузка файлов зависит от доступности раздающих узлов." Foreground="{StaticResource Muted}" FontSize="11"/><TextBlock Text="NexyTorrent  •  v0.1" Foreground="{StaticResource Muted}" FontSize="11" HorizontalAlignment="Right"/></Grid>
+        </Grid>
+    </Grid>
+</Window>
+
+

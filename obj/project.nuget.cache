@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "y+HJABw5GpA=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\NexusDev\\Desktop\\FreeTorent\\NexyTorrent\\NexyTorrent.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\NexusDev\\.nuget\\packages\\mono.nat\\3.0.0\\mono.nat.3.0.0.nupkg.sha512",
+    "C:\\Users\\NexusDev\\.nuget\\packages\\monotorrent\\3.0.2\\monotorrent.3.0.2.nupkg.sha512",
+    "C:\\Users\\NexusDev\\.nuget\\packages\\reusabletasks\\4.0.0\\reusabletasks.4.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}
